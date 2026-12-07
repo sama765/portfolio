@@ -1286,6 +1286,31 @@
     setLanguage(current === 'ar' ? 'en' : 'ar');
   });
 </script>
-
+<script>
+(function(){
+  var AR={
+    'exp.title':'الخبرة',
+    'exp.coord':'الوظيفة الحالية',
+    'exp.role':'أخصائية نظم معلومات جغرافية — الجهاز المركزي للتعبئة العامة والإحصاء',
+    'exp.meta':'يونيو 2026 – الآن',
+    'exp.b1':'تحديث وصيانة قاعدة بيانات الحصر الخرائطي القومي للمباني والشوارع والأراضي، انطلاقا من أساس 2017 مع تطبيق التغيرات بشكل مستمر.',
+    'exp.b2':'تحديث العناصر المكانية في ArcGIS Pro والحفاظ على اتساق البيانات الوصفية مع العناصر المرسومة.',
+    'exp.b3':'تجهيز ومراجعة البيانات الجدولية في Excel، وبناء المعادلات المستخدمة، وتسجيل ما يتم إنجازه يوميا.',
+    'exp.b4':'الالتزام بالهدف اليومي لإنشاء وتحرير عناصر المباني والشوارع، وتجاوزه في كثير من الأيام بما يقارب الضعف.'
+  };
+  function apply(){
+    var lang=localStorage.getItem('sama-lang')||'en';
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var k=el.getAttribute('data-i18n');
+      if(!AR[k]) return;
+      if(!el.hasAttribute('data-en')) el.setAttribute('data-en', el.innerHTML);
+      el.innerHTML=(lang==='ar')?AR[k]:el.getAttribute('data-en');
+    });
+  }
+  var b=document.getElementById('langToggle');
+  if(b) b.addEventListener('click',function(){ setTimeout(apply,0); });
+  apply();
+})();
+</script>
 </body>
 </html>
